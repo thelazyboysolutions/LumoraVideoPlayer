@@ -2,10 +2,8 @@ name: Windows CI and Release
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
     tags: ["v1.0"]
-  pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -78,7 +76,6 @@ jobs:
   release:
     name: Create or update GitHub Release v1.0
     needs: build
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/tags/v1.0'
     runs-on: ubuntu-latest
     permissions:
       contents: write
