@@ -1,0 +1,68 @@
+<Window x:Class="LumoraVideoPlayer.Views.UrlDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LumoraVideoPlayer.Controls"
+        Title="Open Network Stream"
+        Width="580"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Border Margin="16" CornerRadius="16" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.45" Color="#000000" />
+        </Border.Effect>
+        <StackPanel>
+            <!-- Dialog header -->
+            <Border CornerRadius="15,15,0,0" Background="{DynamicResource TitleBarBrush}" Padding="18,14"
+                    MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Viewbox Width="20" Height="20" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconLink}" Fill="White" />
+                    </Viewbox>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Open Network Stream" FontSize="15" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock Text="Play an HTTP, HLS, RTSP, RTMP or other network video" FontSize="11.5"
+                                   Foreground="#E6FFFFFF" Margin="0,1,0,0" />
+                    </StackPanel>
+                    <controls:IconButton Grid.Column="2" Style="{StaticResource WindowIconButtonStyle}"
+                                         Width="32" Height="32" IconSize="12" Icon="{StaticResource IconClose}"
+                                         Click="Cancel_Click" ToolTip="Close" />
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <StackPanel Margin="24,22,24,22">
+                <TextBlock Text="Video or stream URL" FontSize="13" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                <TextBox x:Name="UrlBox" Style="{StaticResource ModernTextBoxStyle}" Height="44"
+                         Text="https://" TextChanged="UrlBox_TextChanged" />
+                <TextBlock Text="Examples: https://example.com/video.mp4  •  rtsp://server/stream  •  https://example.com/live.m3u8"
+                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap" Margin="0,8,0,0" />
+                <TextBlock x:Name="ErrorText" FontSize="12.5" Foreground="{DynamicResource ErrorBrush}"
+                           Margin="0,10,0,0" Visibility="Collapsed" TextWrapping="Wrap" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}" MinWidth="92"
+                            Click="Cancel_Click" IsCancel="True" />
+                    <Button x:Name="OpenButton" Content="Open Stream" Style="{StaticResource PrimaryButtonStyle}"
+                            MinWidth="124" Margin="10,0,0,0" Click="Open_Click" IsDefault="True" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

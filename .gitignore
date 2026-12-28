@@ -1,0 +1,56 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+.gradle-local/
+build/
+
+# Local Android tooling / Kotlin caches
+.android-tools/
+.kotlin/
+
+# Local configuration file
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Signing files
+*.jks
+*.keystore
+
+# Logs
+*.log
+
+# Test results
+app/test-results/
+
+# Captures
+captures/
+
+# External tools
+.externalNativeBuild
+.cxx/
+
+# .NET / Windows desktop build output
+obj/
+.vs/
+windows/dist/

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary">#FF9C7ADB</color>
+    <color name="primary_dark">#FF7E57C2</color>
+    <color name="primary_light">#FFB39DDB</color>
+    <color name="accent">#FF9C7ADB</color>
+
+    <!-- Active theme colors. values-night/colors.xml overrides these for dark mode. -->
+    <color name="background">#FFFAFAFA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_variant">#FFF0ECF8</color>
+    <color name="card">#FFFFFFFF</color>
+    <color name="card_hover">#FFF2EEF8</color>
+    <color name="spinner_background">#FFF0ECF8</color>
+    <color name="text_primary">#FF1C1B1F</color>
+    <color name="text_secondary">#FF625B71</color>
+    <color name="text_muted">#FF77717E</color>
+
+    <!-- Legacy aliases retained for existing resources. -->
+    <color name="background_dark">#FF000000</color>
+    <color name="surface_dark">#FF121212</color>
+    <color name="card_dark">#FF1E1E1E</color>
+    <color name="card_dark_hover">#FF2A2A2A</color>
+    <color name="background_light">#FFFAFAFA</color>
+    <color name="surface_light">#FFFFFFFF</color>
+    <color name="card_light">#FFF5F5F5</color>
+    <color name="card_light_hover">#FFEEEEEE</color>
+    
+    <!-- Status colors -->
+    <color name="error">#FFCF6679</color>
+    <color name="success">#FF4CAF50</color>
+    
+    <!-- Neutral colors -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_40">#66FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="black">#FF000000</color>
+    
+    <!-- Text colors - Dark mode -->
+    <color name="text_primary_dark">#FFFFFFFF</color>
+    <color name="text_secondary_dark">#B3FFFFFF</color>
+    <color name="text_muted_dark">#80FFFFFF</color>
+    
+    <!-- Text colors - Light mode -->
+    <color name="text_primary_light">#FF212121</color>
+    <color name="text_secondary_light">#B3000000</color>
+    <color name="text_muted_light">#80000000</color>
+    
+    <!-- Misc -->
+    <color name="transparent">#00000000</color>
+</resources>

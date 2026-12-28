@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FF000000</color>
+    <color name="surface">#FF121212</color>
+    <color name="surface_variant">#FF2A2532</color>
+    <color name="card">#FF1E1B24</color>
+    <color name="card_hover">#FF2A2433</color>
+    <color name="spinner_background">#FF2A2532</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFE6DFF0</color>
+    <color name="text_muted">#FFBDB4C9</color>
+</resources>

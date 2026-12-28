@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lumora Video Player</string>
+    <string name="no_videos">No Videos Found</string>
+    <string name="no_videos_description">Your videos will appear here.\nTap Browse to choose a video.</string>
+    <string name="no_search_results">No Matching Videos</string>
+    <string name="no_search_results_description">Try another file name or clear the search.</string>
+    <string name="play_sample">Play Recent Video</string>
+    <string name="video_thumbnail">Video thumbnail</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="back">Back</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="rotate">Rotate</string>
+    <string name="rewind">Rewind 10 seconds</string>
+    <string name="forward">Forward 10 seconds</string>
+    <string name="audio">Audio</string>
+    <string name="subtitle">Subtitles</string>
+    <string name="speed">Playback Speed</string>
+    <string name="scale_mode">Scale Mode</string>
+    
+    <!-- Bottom Navigation -->
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="search_videos">Search videos</string>
+    <string name="browse">Browse</string>
+    <string name="select_video">Select Video</string>
+    
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="dark_mode_desc">Use dark theme throughout the app</string>
+    <string name="library">Library</string>
+    <string name="scan_directory">Scan Directory</string>
+    <string name="all_videos">All Videos (Default)</string>
+    <string name="choose_folder">Choose Folder</string>
+    <string name="reset">Reset</string>
+    <string name="playback">Playback</string>
+    <string name="fast_forward_time">Fast Forward/Rewind</string>
+    <string name="fast_forward_desc">Seconds to skip when seeking</string>
+    <string name="default_speed">Default Playback Speed</string>
+    <string name="default_speed_desc">Initial speed when playing videos</string>
+    <string name="pip_mode">Picture-in-Picture</string>
+    <string name="pip_mode_desc">Continue playing in a small window</string>
+    <string name="auto_pip_on_close">Auto PIP on Close</string>
+    <string name="auto_pip_on_close_desc">Enter PIP when closing or pressing back</string>
+    <string name="default_landscape">Default Landscape</string>
+    <string name="default_landscape_desc">Open videos in landscape orientation</string>
+    <string name="video_scale_mode">Video Scale Mode</string>
+    <string name="video_scale_mode_desc">How video fits the screen</string>
+    <string name="auto_play_next">Auto Play Next</string>
+    <string name="auto_play_next_desc">Automatically play next video</string>
+    <string name="remember_position">Remember Position</string>
+    <string name="remember_position_desc">Resume videos from where you left</string>
+    <string name="gesture_controls">Gesture Controls</string>
+    <string name="gesture_control">Enable Gestures</string>
+    <string name="gesture_control_desc">Use touch gestures to control playback</string>
+    <string name="double_tap_seek">Double Tap to Seek</string>
+    <string name="double_tap_seek_desc">Double tap sides to skip forward/back</string>
+    <string name="swipe_brightness">Swipe for Brightness</string>
+    <string name="swipe_brightness_desc">Swipe left side to adjust brightness</string>
+    <string name="swipe_volume">Swipe for Volume</string>
+    <string name="swipe_volume_desc">Swipe right side to adjust volume</string>
+    <string name="pinch_to_fit">Pinch to Fit/Fill</string>
+    <string name="pinch_to_fit_desc">Two finger pinch to toggle screen fit</string>
+    <string name="about">About</string>
+    <string name="version_info">Version 1.0 • Made with Kotlin</string>
+</resources>
