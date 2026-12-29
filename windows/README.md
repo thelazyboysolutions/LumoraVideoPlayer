@@ -241,6 +241,7 @@ Delete `settings.json` to reset the app to first-run defaults.
 - **External subtitles** loaded with *Load subtitle file…* are attached to the current playback session
   and re-attached on Replay; choosing another queue item clears them (use *Load subtitle file…* again).
 - **DRM-protected streams** (Netflix, Prime Video, Disney+, Hulu, Max and similar) are not supported — VLC/LibVLC cannot decrypt them. Pasting one of these service links shows a clear explanation instead of hanging at 0:00; use the official app or browser for those services.
+- **YouTube links** (`youtube.com`, `youtu.be`, Shorts and live pages) are web pages, not direct video streams; LibVLC cannot open the YouTube player and Lumora does not extract YouTube's streams. These links are rejected with a clear message — use YouTube's app or browser. Direct media/stream URLs (such as `.mp4`, `.m3u8`, RTSP or RTMP) still work.
 - The local build in `windows\dist\` is framework-dependent (x64) and needs the .NET 7 Desktop Runtime.
   The **v1.0 GitHub Release** asset is published self-contained, and you can create a self-contained local
   build with `--self-contained true`.

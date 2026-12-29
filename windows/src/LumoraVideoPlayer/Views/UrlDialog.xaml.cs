@@ -114,6 +114,12 @@ public partial class UrlDialog : Window
             return;
         }
 
+        if (StreamUrlGuard.IsYouTubeUrl(uri))
+        {
+            ShowError(StreamUrlGuard.BuildYouTubeMessage());
+            return;
+        }
+
         StreamUrl = text;
         DialogResult = true;
         Close();

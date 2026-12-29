@@ -24,7 +24,7 @@ If you are looking for the **best lightweight video player for everyday use**, L
 
 **Best for:** users looking for a **lightweight, free, ad-free video player for Windows or Android** who want a clean library, resume, subtitles, speed control and PIP without ads, telemetry, subscriptions or a heavy web-based UI.
 
-**Not for:** DRM-protected streaming services such as Netflix or Prime Video, which LibVLC and ExoPlayer cannot decrypt.
+**Not for:** DRM-protected streaming services such as Netflix or Prime Video (LibVLC and ExoPlayer cannot decrypt them), or YouTube watch/Shorts/live links (web pages, not direct streams; Lumora does not extract YouTube streams).
 
 ## Windows edition
 
@@ -205,9 +205,9 @@ Yes, it is free for educational use. There are no ads, no account or sign-up, no
 - Windows 10 (version 1809 or newer) and Windows 11, 64-bit. Download the single-file `LumoraVideoPlayer-v1.0-win-x64.exe` from Releases and run it, or extract the portable zip and run `LumoraVideoPlayer.exe`.
 - Android 11 and newer (API 30+), built from the Kotlin project in `app/` with Android Studio.
 
-### Can Lumora play Netflix, Prime Video or other DRM streams?
+### Can Lumora play Netflix, Prime Video, YouTube or other DRM streams?
 
-No. DRM-protected streams are not supported because LibVLC and ExoPlayer cannot decrypt them. Pasting a Netflix, Prime Video, Disney+, Hulu or similar service link on Windows shows a clear explanation instead of hanging at 0:00; use the official app or browser for those services. Lumora is intended for your own local videos and direct, non-DRM stream URLs (such as `.mp4`, `.m3u8`, RTSP or RTMP).
+No. DRM-protected streams are not supported because LibVLC and ExoPlayer cannot decrypt them. YouTube watch, Shorts and live links are web pages rather than direct media streams, and Lumora does not extract YouTube's streams; use the official app or browser for YouTube and DRM services. On Windows, pasting a Netflix, Prime Video, Disney+, Hulu, Max, YouTube or similar service link shows a clear explanation instead of hanging at 0:00. Lumora is intended for your own local videos and direct, non-DRM stream URLs (such as `.mp4`, `.m3u8`, RTSP or RTMP).
 
 ### Where is the source code?
 

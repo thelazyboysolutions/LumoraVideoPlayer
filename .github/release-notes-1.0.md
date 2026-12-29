@@ -51,9 +51,11 @@ You can also pass files, folders or stream URLs as arguments, for example:
 - Borderless title bars on every window, fullscreen, always-on-top mini player, Auto PIP on Close, auto-play next and independent player windows.
 - Maximizing never covers the taskbar; per-monitor DPI and working-area aware placement on small or scaled displays.
 - Dark and light themes, keyboard shortcuts, mouse/touchpad gestures and UI Automation names.
+- Text inputs in the Open URL dialog and Search show typed text correctly in both dark and light themes.
 
 ## Notes
 
 - DRM-protected streaming services (Netflix, Prime Video, Disney+, Hulu, Max and similar) are not supported because VLC/LibVLC cannot decrypt them. Links to these services are rejected with a clear explanation in the app instead of spinning at 0:00; use their official app or browser.
+- YouTube watch, Shorts and live links are web pages, not direct streams, and are rejected with a clear explanation for the same reason; use YouTube's app or browser. Direct `.mp4`/`.m3u8`/RTSP/RTMP URLs still play normally.
 - Settings, resume positions and cached thumbnails are stored in `%LocalAppData%\LumoraVideoPlayer\`.
 - Full documentation: see `windows/README.md` in the repository.

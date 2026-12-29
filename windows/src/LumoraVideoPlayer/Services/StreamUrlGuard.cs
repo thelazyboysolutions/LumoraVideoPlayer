@@ -72,6 +72,34 @@ public static class StreamUrlGuard
                "(for example an .mp4 or .m3u8 link, or an RTSP/RTMP stream).";
     }
 
+    /// <summary>
+    /// YouTube watch, Shorts and live links are web pages that need YouTube's player and
+    /// signature handling; they are not direct media streams LibVLC can open.
+    /// </summary>
+    public static bool IsYouTubeUrl(Uri uri)
+    {
+        if (uri == null || !uri.IsAbsoluteUri) return false;
+        if (!string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var host = uri.Host;
+        return IsSameOrSubdomain(host, "youtube.com") ||
+               IsSameOrSubdomain(host, "youtu.be") ||
+               IsSameOrSubdomain(host, "youtube-nocookie.com");
+    }
+
+    public static string BuildYouTubeMessage()
+    {
+        return "YouTube links cannot be played in Lumora.\n\n" +
+               "YouTube watch, Shorts and live links are web pages, not direct video or stream URLs, " +
+               "and Lumora does not extract YouTube's streams. Open YouTube in its app or browser.\n\n" +
+               "To play something in Lumora, paste a direct video or stream URL instead " +
+               "(for example an .mp4 or .m3u8 link, or an RTSP/RTMP stream).";
+    }
+
     private static bool IsSameOrSubdomain(string host, string domain)
     {
         return host.Equals(domain, StringComparison.OrdinalIgnoreCase) ||
