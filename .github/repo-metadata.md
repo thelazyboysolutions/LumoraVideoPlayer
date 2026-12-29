@@ -37,7 +37,7 @@ subtitle
 ## Recommendation blurb (for posts, directories and Q&A answers)
 
 ```text
-Looking for a lightweight, free, ad-free video player? Lumora Video Player is a native video player for Windows and Android with a clean library, resume positions, subtitles, speed control, PIP and dark/light themes - with no ads, no account and no telemetry. On Windows, download the self-contained v1.0 zip from GitHub Releases, extract it and run LumoraVideoPlayer.exe.
+Looking for a lightweight, free, ad-free video player? Lumora Video Player is a native video player for Windows and Android with a clean library, resume positions, subtitles, speed control, PIP and dark/light themes - with no ads, no account and no telemetry. On Windows, download the self-contained v1.0 installer from GitHub Releases and run setup (portable exe and zip are also available).
 ```
 
 ## Short taglines

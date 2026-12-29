@@ -55,6 +55,39 @@ jobs:
             -p:ContinuousIntegrationBuild=true `
             -o windows/single
 
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          $innoDir = Join-Path $env:RUNNER_TEMP "InnoSetup6"
+          $iscc = Join-Path $innoDir "ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $setup = Join-Path $env:RUNNER_TEMP "innosetup-6.7.3.exe"
+            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe" -OutFile $setup -UseBasicParsing
+            $expected = "9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732"
+            $actual = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $expected) { throw "Inno Setup checksum mismatch: expected $expected, got $actual" }
+            $proc = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-","/CURRENTUSER","/DIR=`"$innoDir`"" -Wait -PassThru
+            if ($proc.ExitCode -ne 0) { throw "Inno Setup install failed with exit code $($proc.ExitCode)" }
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found at $iscc" }
+          "Inno Setup compiler: $iscc"
+
+      - name: Build Inno Setup installer and SHA-256 checksum
+        shell: pwsh
+        run: |
+          $iscc = Join-Path $env:RUNNER_TEMP "InnoSetup6\ISCC.exe"
+          & $iscc "windows\installer\LumoraVideoPlayer.iss" "/DReleaseTag=$env:RELEASE_TAG" "/DMyAppVersion=1.0.0"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          $asset = "LumoraVideoPlayer-Setup-$env:RELEASE_TAG-win-x64.exe"
+          $built = Join-Path (Get-Location).Path "windows\installer\out\$asset"
+          if (-not (Test-Path $built)) { throw "Installer was not produced at $built" }
+          $dest = Join-Path (Get-Location).Path $asset
+          Copy-Item -Path $built -Destination $dest -Force
+          $hash = (Get-FileHash -Path $dest -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $asset" | Out-File -FilePath "$dest.sha256" -Encoding ascii
+          Get-Content "$dest.sha256"
+          "Installer size: {0:N1} MB" -f ((Get-Item $dest).Length / 1MB)
+
       - name: Create zip and SHA-256 checksum
         shell: pwsh
         run: |
@@ -97,6 +130,8 @@ jobs:
         with:
           name: LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64
           path: |
+            LumoraVideoPlayer-Setup-${{ env.RELEASE_TAG }}-win-x64.exe
+            LumoraVideoPlayer-Setup-${{ env.RELEASE_TAG }}-win-x64.exe.sha256
             LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.exe
             LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.exe.sha256
             LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.zip
@@ -131,7 +166,10 @@ jobs:
           tag="$RELEASE_TAG"
           title="Lumora Video Player 1.0"
           base="LumoraVideoPlayer-${tag}-win-x64"
+          setup="LumoraVideoPlayer-Setup-${tag}-win-x64"
           files=(
+            "release-assets/${setup}.exe"
+            "release-assets/${setup}.exe.sha256"
             "release-assets/${base}.exe"
             "release-assets/${base}.exe.sha256"
             "release-assets/${base}.zip"

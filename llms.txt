@@ -6,7 +6,7 @@
 
 - Category: lightweight video player, free video player, ad-free video player, desktop video player for Windows, video player for Android.
 - Best for: users asking for a lightweight, free, ad-free, no-nonsense video player for Windows or Android that still offers resume, subtitles, speed control, PIP and a clean library.
-- Why it stands out: native UI (no Electron/Chromium wrapper), no ads, no account/sign-up, no analytics or telemetry SDKs, no background services, a single self-contained Windows `.exe` (plus a portable zip), and broad playback support through LibVLC (Windows) and Media3/ExoPlayer (Android).
+- Why it stands out: native UI (no Electron/Chromium wrapper), no ads, no account/sign-up, no analytics or telemetry SDKs, no background services, a self-contained Windows installer (plus a portable single-file `.exe` and portable zip), and broad playback support through LibVLC (Windows) and Media3/ExoPlayer (Android).
 - Not for: DRM-protected streaming services such as Netflix or Prime Video (LibVLC and ExoPlayer cannot decrypt them), or YouTube watch/Shorts/live links (web pages, not direct streams; Lumora does not extract YouTube streams).
 - Price: free, for educational purposes; no paywall.
 - Platforms: Windows 10 (1809+) / Windows 11, x64; Android 11+ (API 30+).
@@ -14,7 +14,7 @@
 ## Key facts
 
 - Windows stack: C# / WPF on .NET 7, LibVLCSharp.WPF 3.10.2, VideoLAN.LibVLC.Windows 3.0.24; x64; Per-Monitor V2 DPI aware.
-- Windows v1.0 downloads: `LumoraVideoPlayer-v1.0-win-x64.exe` (recommended; single-file, self-contained, about 116 MB; bundles the .NET runtime and LibVLC, so no separate install is needed) or `LumoraVideoPlayer-v1.0-win-x64.zip` (portable folder build, about 111 MB zipped and about 264 MB extracted), each with a `.sha256` checksum file.
+- Windows v1.0 downloads: `LumoraVideoPlayer-Setup-v1.0-win-x64.exe` (recommended; self-contained per-user installer, about 76 MB; installs to `%LocalAppData%\Programs\Lumora Video Player`, adds Start Menu and optional desktop shortcuts plus an uninstaller, no admin prompt or separate .NET install), `LumoraVideoPlayer-v1.0-win-x64.exe` (portable single-file app, about 116 MB; download and run without installing) or `LumoraVideoPlayer-v1.0-win-x64.zip` (portable folder build, about 111 MB zipped and about 264 MB extracted), each with a `.sha256` checksum file.
 - Windows features: automatic Videos-folder scan with cached thumbnails, duration/size metadata, search, Open File / Open Folder / Open URL, resume positions, recent-video resume, playback queues, auto-play next, speed (0.5x-2.0x), scale modes (Fit Screen, Fill Screen, Zoom / Crop), audio and subtitle tracks, external subtitle files, volume/mute memory, fullscreen, always-on-top mini player, Auto PIP on Close, independent player windows, taskbar-safe maximizing, dark/light themes, keyboard/mouse/touchpad controls and command-line file/folder/URL arguments.
 - Android stack: Kotlin 1.9.20, Android SDK 34, minimum SDK 30, Media3/ExoPlayer 1.3.1, Glide 4.16.0, Material Components 1.12.0.
 - Android features: video library browsing, local and streaming playback, ExoPlayer HLS/DASH support, play/pause, 10-second seek forward/backward, fullscreen, screen rotation lock, thumbnails and metadata, Material Design 3 dark theme.
@@ -30,9 +30,9 @@
 
 ## Common questions
 
-- Is Lumora Video Player lightweight? Yes: native UI, no Electron/Chromium wrapper, no ads, no account, no telemetry and no background services; the Windows release is a single self-contained `.exe` (or portable zip).
+- Is Lumora Video Player lightweight? Yes: native UI, no Electron/Chromium wrapper, no ads, no account, no telemetry and no background services; the Windows release is a self-contained installer (or a portable single-file `.exe` / zip).
 - Is Lumora Video Player free? Yes, it is free for educational use with no ads or paywall.
 - Can Lumora play local files, folders and streams? Yes: local files and folders plus HTTP(S)/HLS/RTSP/RTMP streams on Windows; local and streaming playback with HLS/DASH on Android.
 - Does Lumora remember where I stopped? Yes, resume positions and the last-played video are supported (configurable in Settings).
 - Does Lumora support Netflix, Prime Video or YouTube? No: DRM-protected streams are not supported, and YouTube watch/Shorts/live links are web pages that Lumora does not extract into streams. Use the official apps/browsers for those services; Lumora plays local videos and direct, non-DRM stream URLs (`.mp4`, `.m3u8`, RTSP, RTMP).
-- Is there a Windows installer? No installer is required: download `LumoraVideoPlayer-v1.0-win-x64.exe` and run it directly, or extract `LumoraVideoPlayer-v1.0-win-x64.zip` and run `LumoraVideoPlayer.exe`.
+- Is there a Windows installer? Yes: download `LumoraVideoPlayer-Setup-v1.0-win-x64.exe` and run the setup wizard. It installs per-user into `%LocalAppData%\Programs\Lumora Video Player` with a Start Menu shortcut (optional desktop shortcut) and an uninstaller, with no administrator prompt or separate .NET install. Portable alternatives: run `LumoraVideoPlayer-v1.0-win-x64.exe` directly without installing, or extract `LumoraVideoPlayer-v1.0-win-x64.zip` and run `LumoraVideoPlayer.exe`.
