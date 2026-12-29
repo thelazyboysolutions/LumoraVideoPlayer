@@ -54,6 +54,6 @@ You can also pass files, folders or stream URLs as arguments, for example:
 
 ## Notes
 
-- DRM-protected streaming services (Netflix, Prime Video, etc.) are not supported because VLC/LibVLC cannot decrypt them.
+- DRM-protected streaming services (Netflix, Prime Video, Disney+, Hulu, Max and similar) are not supported because VLC/LibVLC cannot decrypt them. Links to these services are rejected with a clear explanation in the app instead of spinning at 0:00; use their official app or browser.
 - Settings, resume positions and cached thumbnails are stored in `%LocalAppData%\LumoraVideoPlayer\`.
 - Full documentation: see `windows/README.md` in the repository.

@@ -207,7 +207,7 @@ Yes, it is free for educational use. There are no ads, no account or sign-up, no
 
 ### Can Lumora play Netflix, Prime Video or other DRM streams?
 
-No. DRM-protected streams are not supported because LibVLC and ExoPlayer cannot decrypt them. Lumora is intended for your own local videos and non-DRM streams.
+No. DRM-protected streams are not supported because LibVLC and ExoPlayer cannot decrypt them. Pasting a Netflix, Prime Video, Disney+, Hulu or similar service link on Windows shows a clear explanation instead of hanging at 0:00; use the official app or browser for those services. Lumora is intended for your own local videos and direct, non-DRM stream URLs (such as `.mp4`, `.m3u8`, RTSP or RTMP).
 
 ### Where is the source code?
 

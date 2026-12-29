@@ -802,6 +802,16 @@ public partial class PlayerWindow : Window
         try { _currentMedia?.Dispose(); } catch { /* ignore */ }
         _currentMedia = null;
 
+        // DRM streaming-service links (Netflix, Prime Video, etc.) are web pages, not media streams;
+        // fail fast with an explanation instead of leaving the player stuck at 0:00.
+        if (item.IsNetwork &&
+            Uri.TryCreate(item.Source, UriKind.Absolute, out var streamUri) &&
+            StreamUrlGuard.TryGetDrmService(streamUri, out var drmService))
+        {
+            ShowError(StreamUrlGuard.BuildMessage(drmService));
+            return;
+        }
+
         Media media;
         try
         {

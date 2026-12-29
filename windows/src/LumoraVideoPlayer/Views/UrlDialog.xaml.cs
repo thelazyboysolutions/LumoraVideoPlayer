@@ -108,6 +108,12 @@ public partial class UrlDialog : Window
             return;
         }
 
+        if (StreamUrlGuard.TryGetDrmService(uri, out var drmService))
+        {
+            ShowError(StreamUrlGuard.BuildMessage(drmService));
+            return;
+        }
+
         StreamUrl = text;
         DialogResult = true;
         Close();
