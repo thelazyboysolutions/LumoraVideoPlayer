@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    name: Build Windows x64 release zip
+    name: Build Windows x64 release assets
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: Publish self-contained Windows x64 app
+      - name: Publish self-contained Windows x64 folder
         shell: pwsh
         run: |
           dotnet publish $env:PROJECT `
@@ -37,6 +37,23 @@ jobs:
             -p:Version=1.0.0 `
             -p:ContinuousIntegrationBuild=true `
             -o windows/dist
+
+      - name: Publish self-contained single-file Windows x64 exe
+        shell: pwsh
+        run: |
+          dotnet publish $env:PROJECT `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:IncludeAllContentForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -p:Version=1.0.0 `
+            -p:ContinuousIntegrationBuild=true `
+            -o windows/single
 
       - name: Create zip and SHA-256 checksum
         shell: pwsh
@@ -62,11 +79,26 @@ jobs:
           Get-Content "$assetPath.sha256"
           "Zip size: {0:N1} MB" -f ((Get-Item $assetPath).Length / 1MB)
 
-      - name: Upload release zip as workflow artifact
+      - name: Copy single-file exe and create SHA-256 checksum
+        shell: pwsh
+        run: |
+          $exe = "LumoraVideoPlayer-$env:RELEASE_TAG-win-x64.exe"
+          $exePath = Join-Path (Get-Location).Path $exe
+          $source = Join-Path (Get-Location).Path "windows\single\LumoraVideoPlayer.exe"
+          if (-not (Test-Path $source)) { throw "Single-file exe was not produced at $source" }
+          Copy-Item -Path $source -Destination $exePath -Force
+          $hash = (Get-FileHash -Path $exePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $exe" | Out-File -FilePath "$exePath.sha256" -Encoding ascii
+          Get-Content "$exePath.sha256"
+          "EXE size: {0:N1} MB" -f ((Get-Item $exePath).Length / 1MB)
+
+      - name: Upload release assets as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64
           path: |
+            LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.exe
+            LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.exe.sha256
             LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.zip
             LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64.zip.sha256
           if-no-files-found: error
@@ -83,7 +115,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download packaged build
+      - name: Download release assets
         uses: actions/download-artifact@v4
         with:
           name: LumoraVideoPlayer-${{ env.RELEASE_TAG }}-win-x64
@@ -98,8 +130,13 @@ jobs:
           set -euo pipefail
           tag="$RELEASE_TAG"
           title="Lumora Video Player 1.0"
-          asset="LumoraVideoPlayer-${tag}-win-x64.zip"
-          files=("release-assets/${asset}" "release-assets/${asset}.sha256")
+          base="LumoraVideoPlayer-${tag}-win-x64"
+          files=(
+            "release-assets/${base}.exe"
+            "release-assets/${base}.exe.sha256"
+            "release-assets/${base}.zip"
+            "release-assets/${base}.zip.sha256"
+          )
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists - replacing its assets."
             gh release upload "$tag" "${files[@]}" --clobber

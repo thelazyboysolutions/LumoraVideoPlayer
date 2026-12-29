@@ -14,7 +14,7 @@ Electron/Chromium wrapper, no ads, no account, no analytics or telemetry SDKs an
 - **Plays your library and streams:** LibVLC handles MP4, MKV, AVI, MOV, WebM, MPEG-TS and HTTP(S)/HLS/RTSP/RTMP streams.
 - **Built for daily use:** library scan with thumbnails, search, resume, recent video, queue, auto-play next, speed, subtitles, PIP/mini player and full keyboard/mouse controls.
 - **Good desktop citizenship:** taskbar-safe maximizing, per-monitor DPI awareness, always-on-top mini player and Auto PIP on Close.
-- **Easy to get:** one self-contained zip (about 114 MB) from GitHub Releases, extract and run; no installer required.
+- **Easy to get:** one self-contained `.exe` (about 116 MB) from GitHub Releases - download and run; no installer required. A portable zip (about 111 MB) is also available.
 
 ---
 
@@ -22,7 +22,7 @@ Electron/Chromium wrapper, no ads, no account, no analytics or telemetry SDKs an
 
 | What | Where |
 | --- | --- |
-| GitHub Release v1.0 (recommended download) | `LumoraVideoPlayer-v1.0-win-x64.zip` on the repository's Releases page — self-contained x64 build, unzip and run `LumoraVideoPlayer.exe` |
+| GitHub Release v1.0 (recommended download) | `LumoraVideoPlayer-v1.0-win-x64.exe` on the repository's Releases page — single-file, self-contained x64 build; download and run it directly. `LumoraVideoPlayer-v1.0-win-x64.zip` is the portable folder build (unzip and run `LumoraVideoPlayer.exe`) |
 | Local published build | `windows\dist\LumoraVideoPlayer.exe` |
 | Solution | `windows\LumoraVideoPlayer.sln` |
 | Project | `windows\src\LumoraVideoPlayer\LumoraVideoPlayer.csproj` |
@@ -31,8 +31,8 @@ Electron/Chromium wrapper, no ads, no account, no analytics or telemetry SDKs an
 **Requirements**
 
 - Windows 10 (1809 or newer) or Windows 11, **64-bit**.
-- The v1.0 GitHub Release zip is **self-contained** (bundles the .NET runtime and LibVLC), so no separate
-  runtime install is needed.
+- Both v1.0 GitHub Release downloads (the single-file `.exe` and the portable `.zip`) are **self-contained**
+  (they bundle the .NET runtime and LibVLC), so no separate runtime install is needed.
 - The local build in `dist\` is framework-dependent and needs the
   [.NET 7 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/7.0). Building from source needs
   the .NET 7 SDK.
@@ -44,8 +44,9 @@ Electron/Chromium wrapper, no ads, no account, no analytics or telemetry SDKs an
 windows\dist\LumoraVideoPlayer.exe
 ```
 
-Or download `LumoraVideoPlayer-v1.0-win-x64.zip` from GitHub Releases, extract it and run
-`LumoraVideoPlayer.exe`.
+Or download `LumoraVideoPlayer-v1.0-win-x64.exe` from GitHub Releases and run it directly (the first launch
+unpacks its bundled runtime and LibVLC to `%TEMP%\.net\` under the executable's name). The portable
+`LumoraVideoPlayer-v1.0-win-x64.zip` works too: extract it and run `LumoraVideoPlayer.exe`.
 
 You can also pass files, folders or stream URLs on the command line — they start playing (or scanning)
 straight away:
@@ -66,14 +67,17 @@ dotnet publish src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Release -r win-
 # -> dist\LumoraVideoPlayer.exe  (needs the .NET 7 Desktop Runtime, see above)
 
 dotnet publish src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Release -r win-x64 --self-contained true -o dist
-# -> self-contained dist\LumoraVideoPlayer.exe + .NET runtime + LibVLC  (same build as the v1.0 GitHub Release)
+# -> self-contained dist\LumoraVideoPlayer.exe + .NET runtime + LibVLC  (used for the portable zip in the v1.0 GitHub Release)
+
+dotnet publish src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o single
+# -> single\LumoraVideoPlayer.exe  (single self-contained file; same build as the v1.0 .exe download)
 ```
 
 **GitHub Release v1.0** — the workflow [`.github/workflows/windows-ci.yml`](../.github/workflows/windows-ci.yml)
-builds the app on `windows-latest`, creates `LumoraVideoPlayer-v1.0-win-x64.zip` (self-contained) with a
-`.sha256` checksum, and on a manual run or a pushed `v1.0` tag publishes the **v1.0** GitHub Release titled
-*Lumora Video Player 1.0*. See the [root README](../README.md#github-actions-ci-and-release-v10) for the
-publishing steps.
+builds the app on `windows-latest` and creates `LumoraVideoPlayer-v1.0-win-x64.exe` (single-file, self-contained),
+`LumoraVideoPlayer-v1.0-win-x64.zip` (portable, self-contained), and a `.sha256` checksum for each. A push to
+`main` or the `v1.0` tag publishes or updates the **v1.0** GitHub Release titled *Lumora Video Player 1.0*. See
+the [root README](../README.md#github-actions-ci-and-release-v10) for the publishing steps.
 
 ---
 

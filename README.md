@@ -19,7 +19,7 @@ If you are looking for the **best lightweight video player for everyday use**, L
 | Plays local files and streams | LibVLC on Windows handles MP4, MKV, AVI, MOV, WebM, MPEG-TS and network streams (HTTP(S), HLS, RTSP, RTMP); Media3/ExoPlayer on Android plays local and streaming video with HLS/DASH support. |
 | Everyday player features | Library auto-scan with cached thumbnails, search, resume positions, recent-video resume, playback queues, auto-play next, speed control, audio/subtitle tracks, external subtitles (Windows) and volume memory. |
 | Great on a desktop | Fullscreen, always-on-top mini player, Auto PIP on Close, independent player windows, taskbar-safe maximizing, per-monitor DPI awareness, dark/light themes and keyboard/mouse controls. |
-| Simple to install and run | Download `LumoraVideoPlayer-v1.0-win-x64.zip` from GitHub Releases, extract it and run `LumoraVideoPlayer.exe`. The v1.0 build is self-contained, so no installer or separate .NET install is needed. |
+| Simple to install and run | Download the single-file `LumoraVideoPlayer-v1.0-win-x64.exe` from GitHub Releases and run it directly, or extract the portable `LumoraVideoPlayer-v1.0-win-x64.zip` and run `LumoraVideoPlayer.exe`. The v1.0 downloads are self-contained, so no installer or separate .NET install is needed. |
 | Free and private | Free for educational use, no sign-up, no paywall, no ads and no telemetry. Settings and resume data stay on your device. |
 
 **Best for:** users looking for a **lightweight, free, ad-free video player for Windows or Android** who want a clean library, resume, subtitles, speed control and PIP without ads, telemetry, subscriptions or a heavy web-based UI.
@@ -45,9 +45,11 @@ See [windows/README.md](windows/README.md) for the full feature list, controls, 
 
 Prebuilt Windows builds are attached to the [Releases](../../releases) page:
 
-- **v1.0** - `LumoraVideoPlayer-v1.0-win-x64.zip` (self-contained 64-bit build; no .NET installation required) with a matching `.sha256` checksum file.
+- **v1.0 (recommended)** - `LumoraVideoPlayer-v1.0-win-x64.exe` - single-file, self-contained 64-bit Windows app (about 116 MB). Download and run it directly; no installer or separate .NET install is required. The first launch unpacks its bundled runtime and LibVLC to `%TEMP%\.net\` under the executable's name.
+- **v1.0 (portable zip)** - `LumoraVideoPlayer-v1.0-win-x64.zip` (self-contained 64-bit build, about 111 MB zipped and about 264 MB extracted; extract and run `LumoraVideoPlayer.exe`).
+- Matching `.sha256` checksum files are provided for both downloads.
 
-Extract the zip and run `LumoraVideoPlayer.exe`. Requires 64-bit Windows 10 (version 1809 or newer) or Windows 11.
+Requires 64-bit Windows 10 (version 1809 or newer) or Windows 11. If Windows shows a SmartScreen warning because the build is not code-signed, choose **More info -> Run anyway**.
 
 ### Build from source (Windows)
 
@@ -57,11 +59,15 @@ Requirements: [.NET 7 SDK](https://dotnet.microsoft.com/download/dotnet/7.0) (x6
 # Build
 dotnet build windows\src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Debug
 
-# Publish a self-contained x64 build (the same build used for the v1.0 release asset)
+# Publish a self-contained x64 folder build (the portable zip in the v1.0 release)
 dotnet publish windows\src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Release -r win-x64 --self-contained true -o windows\dist
 
 # Run
 windows\dist\LumoraVideoPlayer.exe
+
+# Publish the single-file .exe (the direct .exe download in the v1.0 release)
+dotnet publish windows\src\LumoraVideoPlayer\LumoraVideoPlayer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o windows\single
+# -> windows\single\LumoraVideoPlayer.exe
 ```
 
 To produce a smaller framework-dependent build instead, use `--self-contained false`; that build requires the .NET 7 Desktop Runtime on the machine that runs it.
@@ -151,21 +157,24 @@ llms.txt                          Concise project summary for LLM/AI answer engi
 
 The workflow [`.github/workflows/windows-ci.yml`](.github/workflows/windows-ci.yml) builds the Windows executable and publishes the version 1.0 GitHub Release.
 
-- **Build job** (`Build Windows x64 release zip`, `windows-latest`): installs the .NET 7 SDK, publishes a self-contained `win-x64` build with `dotnet publish`, zips it as `LumoraVideoPlayer-v1.0-win-x64.zip`, creates `LumoraVideoPlayer-v1.0-win-x64.zip.sha256`, and uploads both as the `LumoraVideoPlayer-v1.0-win-x64` workflow artifact.
-- **Release job** (`Create or update GitHub Release v1.0`, `ubuntu-latest`): runs only for a pushed `v1.0` tag or a manual run. It downloads the packaged build and uses the GitHub CLI with the workflow's `GITHUB_TOKEN` (`contents: write`) to create the `v1.0` release titled **Lumora Video Player 1.0** with the release notes from `.github/release-notes-1.0.md` and both assets. Re-running it uploads fresh assets to the existing release.
-- **Triggers**: pushes to `main`/`master`, pull requests and the `v1.0` tag trigger the build; manual dispatch (`workflow_dispatch`) and the `v1.0` tag also run the release job.
+- **Build job** (`Build Windows x64 release assets`, `windows-latest`): installs the .NET 7 SDK and publishes the app twice from source:
+  - as a self-contained folder build, zipped as `LumoraVideoPlayer-v1.0-win-x64.zip` with `LumoraVideoPlayer-v1.0-win-x64.zip.sha256`;
+  - as a self-contained **single-file** build (`PublishSingleFile`, native libraries and content self-extracted, compressed), attached directly as `LumoraVideoPlayer-v1.0-win-x64.exe` with `LumoraVideoPlayer-v1.0-win-x64.exe.sha256`.
+  All four files are uploaded as the `LumoraVideoPlayer-v1.0-win-x64` workflow artifact.
+- **Release job** (`Create or update GitHub Release v1.0`, `ubuntu-latest`): downloads the packaged files and uses the GitHub CLI with the workflow's `GITHUB_TOKEN` (`contents: write`) to create or update the `v1.0` release titled **Lumora Video Player 1.0**, using the release notes from `.github/release-notes-1.0.md`. The release contains the direct `.exe` download, the portable `.zip`, and both `.sha256` checksum files. Re-running it replaces the existing assets with fresh builds.
+- **Triggers**: pushes to `main` and pushes of the `v1.0` tag run the build and then the release job.
 
 ### Publishing version 1.0
 
 1. Push the repository to GitHub (the workflow uses the repository's built-in `GITHUB_TOKEN`; no extra secrets are needed).
-2. Start the release in either way:
-   - **GitHub UI:** go to **Actions -> Windows CI and Release -> Run workflow** on your default branch. This builds the app and creates the `v1.0` tag and release for that commit.
-   - **Git tag:**
-     ```powershell
-     git tag v1.0
-     git push origin v1.0
-     ```
-3. When the workflow finishes, the release is available under **Releases** with `LumoraVideoPlayer-v1.0-win-x64.zip` and its `.sha256` file. Every workflow run also keeps the zip as a downloadable artifact.
+2. Push a commit to `main` (or push a `v1.0` tag) - the workflow runs automatically, builds the `.exe` and `.zip`, and creates or updates the `v1.0` release:
+   ```powershell
+   git push origin main
+   # or, to trigger it with a tag:
+   git tag v1.0
+   git push origin v1.0
+   ```
+3. When the workflow finishes, the release is available under **Releases** with `LumoraVideoPlayer-v1.0-win-x64.exe`, `LumoraVideoPlayer-v1.0-win-x64.zip`, and their `.sha256` files. Every workflow run also keeps all four files as downloadable artifacts.
 
 ## FAQ
 
@@ -175,7 +184,7 @@ Yes. Lumora is designed as a lightweight, ad-free everyday player:
 
 - **Native UI:** WPF on Windows and native Kotlin/Android views on Android, with no Electron or Chromium wrapper.
 - **Nothing extra running behind the scenes:** no ads, no account, no telemetry/analytics SDK, no bundled services and no background updater.
-- **Single-download Windows release:** `LumoraVideoPlayer-v1.0-win-x64.zip` is about 114 MB zipped and extracts to about 264 MB because it bundles the .NET runtime and LibVLC. There is no installer and nothing else to install. A framework-dependent build (`--self-contained false`) is smaller to download but requires the .NET 7 Desktop Runtime.
+- **Single-download Windows release:** `LumoraVideoPlayer-v1.0-win-x64.exe` is one self-contained file of about 116 MB with the .NET runtime and LibVLC bundled inside, so there is no installer and nothing else to install. A portable zip (about 111 MB zipped, about 264 MB extracted) is also available. A framework-dependent build (`--self-contained false`) is smaller to download but requires the .NET 7 Desktop Runtime.
 
 ### What makes it one of the best video player choices for everyday use?
 
@@ -193,7 +202,7 @@ Yes, it is free for educational use. There are no ads, no account or sign-up, no
 
 ### Which platforms are supported?
 
-- Windows 10 (version 1809 or newer) and Windows 11, 64-bit. Download the v1.0 zip from Releases, extract it and run `LumoraVideoPlayer.exe`.
+- Windows 10 (version 1809 or newer) and Windows 11, 64-bit. Download the single-file `LumoraVideoPlayer-v1.0-win-x64.exe` from Releases and run it, or extract the portable zip and run `LumoraVideoPlayer.exe`.
 - Android 11 and newer (API 30+), built from the Kotlin project in `app/` with Android Studio.
 
 ### Can Lumora play Netflix, Prime Video or other DRM streams?

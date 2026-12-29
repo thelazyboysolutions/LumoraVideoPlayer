@@ -54,3 +54,4 @@ captures/
 obj/
 .vs/
 windows/dist/
+windows/single/

@@ -6,8 +6,12 @@
 
 | Asset | Description |
 | --- | --- |
-| `LumoraVideoPlayer-v1.0-win-x64.zip` | Self-contained 64-bit Windows build. The .NET runtime and LibVLC are bundled; no separate installs are required. |
+| `LumoraVideoPlayer-v1.0-win-x64.exe` | **Recommended.** Single-file, self-contained 64-bit Windows app (about 116 MB). Download and run it directly - no installer and no separate .NET install needed. On first launch it unpacks its bundled runtime and LibVLC to `%TEMP%\.net\` under the executable's name. |
+| `LumoraVideoPlayer-v1.0-win-x64.exe.sha256` | SHA-256 checksum of the `.exe` file. |
+| `LumoraVideoPlayer-v1.0-win-x64.zip` | Portable folder build (about 111 MB zipped, about 264 MB extracted). Self-contained 64-bit app: extract the zip and run `LumoraVideoPlayer.exe`. |
 | `LumoraVideoPlayer-v1.0-win-x64.zip.sha256` | SHA-256 checksum of the zip file. |
+
+Both downloads contain the same self-contained app with the .NET runtime and LibVLC bundled.
 
 ## Requirements
 
@@ -16,9 +20,19 @@
 
 ## Run
 
-1. (Optional) Verify the download in PowerShell:
+### Option 1: single-file `.exe` (recommended)
+
+1. Download `LumoraVideoPlayer-v1.0-win-x64.exe`.
+2. (Optional) Verify the download in PowerShell and compare it with the `.sha256` file:
+   `(Get-FileHash .\LumoraVideoPlayer-v1.0-win-x64.exe -Algorithm SHA256).Hash.ToLower()`
+3. Run `LumoraVideoPlayer-v1.0-win-x64.exe` (you can rename it to `LumoraVideoPlayer.exe`). The first launch takes a few extra seconds while it unpacks its runtime and LibVLC to `%TEMP%\.net\` under the executable's name (for example `%TEMP%\.net\LumoraVideoPlayer-v1.0-win-x64`).
+
+If Windows shows a SmartScreen warning because the build is not code-signed, choose **More info -> Run anyway**.
+
+### Option 2: portable zip
+
+1. (Optional) Verify the zip:
    `(Get-FileHash .\LumoraVideoPlayer-v1.0-win-x64.zip -Algorithm SHA256).Hash.ToLower()`
-   and compare it with the hash in the `.sha256` file.
 2. Extract the zip to any folder.
 3. Run `LumoraVideoPlayer.exe`.
 
@@ -31,7 +45,7 @@ You can also pass files, folders or stream URLs as arguments, for example:
 
 ## Highlights
 
-- **Lightweight and private:** native WPF UI with no Electron/web wrapper, no ads, no account, no analytics or telemetry SDKs and no background services. Self-contained download - no installer needed.
+- **Lightweight and private:** native WPF UI with no Electron/web wrapper, no ads, no account, no analytics or telemetry SDKs and no background services. Direct single-file `.exe` or portable zip - no installer needed.
 - Library scanning with cached thumbnails, duration/size metadata, search, recent-video resume, playback queues and optional auto-play next.
 - LibVLC playback with playback speed, audio and subtitle tracks, external subtitle files, scale modes (Fit / Fill / Zoom / Crop), volume/mute memory and resume positions.
 - Borderless title bars on every window, fullscreen, always-on-top mini player, Auto PIP on Close, auto-play next and independent player windows.

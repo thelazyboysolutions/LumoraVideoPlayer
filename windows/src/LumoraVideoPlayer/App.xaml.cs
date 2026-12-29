@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
@@ -32,14 +33,22 @@ public partial class App : Application
 
         try
         {
-            Core.Initialize();
+            var libVlcDirectory = ResolveLibVlcDirectory();
+            if (libVlcDirectory != null)
+            {
+                Core.Initialize(libVlcDirectory);
+            }
+            else
+            {
+                Core.Initialize();
+            }
         }
         catch (Exception ex)
         {
             LogCrash(ex);
             MessageBox.Show(
                 "Lumora could not initialize the LibVLC playback engine.\n\n" +
-                "Make sure the application folder contains the complete 'libvlc' directory that is copied during build.\n\n" +
+                "Make sure you are running the complete application: either the standalone .exe or the full folder containing 'libvlc'.\n\n" +
                 ex.Message,
                 "Lumora Video Player — Startup Error",
                 MessageBoxButton.OK,
@@ -92,6 +101,87 @@ public partial class App : Application
         {
             // Ignore failures while reporting an error.
         }
+    }
+
+    /// <summary>
+    /// Returns the folder that contains libvlc.dll. In a normal folder publish this is
+    /// &lt;app&gt;\libvlc\win-x64 next to the executable. A single-file publish lets the .NET host
+    /// unpack native libraries (including LibVLC) into a per-user temp bundle folder, so look there too.
+    /// </summary>
+    private static string? ResolveLibVlcDirectory()
+    {
+        var local = Path.Combine(AppContext.BaseDirectory, "libvlc", "win-x64");
+        if (File.Exists(Path.Combine(local, "libvlc.dll")))
+        {
+            return local;
+        }
+
+        // Single-file app: native modules are loaded from the extraction folder. Walk up from a
+        // loaded module to find the folder that also contains the extracted libvlc directory.
+        try
+        {
+            foreach (ProcessModule module in Process.GetCurrentProcess().Modules)
+            {
+                var modulePath = module.FileName;
+                if (string.IsNullOrEmpty(modulePath)) continue;
+                var found = FindLibVlcNear(Path.GetDirectoryName(modulePath));
+                if (found != null) return found;
+            }
+        }
+        catch
+        {
+            // Fall through to scanning the extraction folder.
+        }
+
+        // Fallback: scan the .NET single-file extraction base (default %TEMP%\.net\<app>\<bundle>\).
+        try
+        {
+            var baseDir = Environment.GetEnvironmentVariable("DOTNET_BUNDLE_EXTRACT_BASE_DIR");
+            if (string.IsNullOrEmpty(baseDir))
+            {
+                baseDir = Path.Combine(Path.GetTempPath(), ".net");
+            }
+            if (!Directory.Exists(baseDir)) return null;
+
+            string? best = null;
+            DateTime bestTime = DateTime.MinValue;
+            foreach (var appDir in Directory.GetDirectories(baseDir))
+            {
+                foreach (var bundleDir in Directory.GetDirectories(appDir))
+                {
+                    var candidate = Path.Combine(bundleDir, "libvlc", "win-x64");
+                    if (!File.Exists(Path.Combine(candidate, "libvlc.dll"))) continue;
+                    var time = Directory.GetLastWriteTimeUtc(bundleDir);
+                    if (time > bestTime)
+                    {
+                        best = candidate;
+                        bestTime = time;
+                    }
+                }
+            }
+            return best;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string? FindLibVlcNear(string? directory)
+    {
+        var current = directory;
+        for (int i = 0; i < 4 && !string.IsNullOrEmpty(current); i++)
+        {
+            var candidate = Path.Combine(current, "libvlc", "win-x64");
+            if (File.Exists(Path.Combine(candidate, "libvlc.dll")))
+            {
+                return candidate;
+            }
+            var parent = Path.GetDirectoryName(current);
+            if (string.Equals(parent, current, StringComparison.OrdinalIgnoreCase)) break;
+            current = parent;
+        }
+        return null;
     }
 
     private void LogCrash(Exception? ex)
